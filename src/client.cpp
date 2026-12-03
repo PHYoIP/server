@@ -587,6 +587,16 @@ int server::client::Client::m_handleUart(const uint8_t* data, size_t count)
         return -(__LINE__);
     }
 
+    const uint16_t perm = sd.clientType();
+    const uint16_t requiredPerm = (hdr->ingress ? PHYOIP_CTPERM_WI : PHYOIP_CTPERM_WE);
+
+    if (!m_registered || !(perm & requiredPerm))
+    {
+        LOG_WRN("dropping %s UART packet from client %s, registered: %i, type: 0x%04x", (hdr->ingress ? "ingress" : "egress"), m_idstr.c_str(),
+                (int)m_registered, (int)perm);
+        return 0;
+    }
+
     m_srv->pushPacket(std::vector<uint8_t>(data, data + count));
 
     return 0;
