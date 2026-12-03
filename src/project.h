@@ -24,7 +24,7 @@ constexpr int copyrightYear = 2026;
 #define PRJ_VERSION_MAJ   (1)
 #define PRJ_VERSION_MIN   (0)
 #define PRJ_VERSION_PAT   (0)
-#define PRJ_VERSION_PRSTR ("alpha") // empty string ("") if it's not a pre-release
+#define PRJ_VERSION_PRSTR ("beta") // empty string ("") if it's not a pre-release
 #define PRJ_VERSION_BUILD ("")
 #define PRJ_VERSION_STR   PRJ___versionStr___()
 #ifdef PRJ_VERSION_STR

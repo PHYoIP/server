@@ -92,6 +92,10 @@ int main(int argc, char** argv)
     int err;
 
 #if PRJ_DEBUG && 01
+#define ___argsOverride (1)
+
+    const bool dbgNoArgs = (argc <= 1);
+
     const char* dbgArgs[] = {
         argv[0],
 
@@ -118,8 +122,13 @@ int main(int argc, char** argv)
 
         NULL,
     };
-    argc = (sizeof(dbgArgs) / sizeof(dbgArgs[0])) - 1; // don't count the NULL terminator element
-    argv = (char**)dbgArgs;
+
+    if (dbgNoArgs)
+    {
+        argc = (sizeof(dbgArgs) / sizeof(dbgArgs[0])) - 1; // don't count the NULL terminator element
+        argv = (char**)dbgArgs;
+    }
+
 #endif // PRJ_DEBUG
 
     if (argstr::contains(argc, argv, argstr::noColour)) { ansi::initEscapeCodes(false); }
@@ -130,6 +139,19 @@ int main(int argc, char** argv)
         windows::enableVTProcessing();
 #endif
     }
+
+#if ___argsOverride
+    if (dbgNoArgs)
+    {
+        std::string argsStr;
+        for (int i = 1; i < argc; ++i)
+        {
+            if (i > 1) { argsStr += (char)0x20; }
+            argsStr += *(argv + i);
+        }
+        LOG_WRN("no args, DEBUG build is now using: %s%s", ansi::esc[SGR_FG_BMAGENTA], argsStr.c_str());
+    }
+#endif
 
     if (argstr::contains(argc, argv, argstr::help))
     {

@@ -1,7 +1,7 @@
 # PHYoIP Server
 
 > [!IMPORTANT]
-> Work in progress...
+> [Work in Progress](#work-in-progress)
 
 If a serial port is specified, the server acts as a gateway server (= server with integrated gateway client).
 
@@ -38,3 +38,23 @@ ASCII protocols use one or two stop symbols, and optionally one start symbol: `A
 `B,TO[,LEN]`
 - `TO` timout as microseconds
 - `LEN` byte offset of the length specifier of the message
+
+
+
+## Work in Progress
+
+Done:
+- [x] TCP server, up to 20 client connections
+- [x] CMP: register with ACK (and register timeout), delist, peer info request/reply
+- [x] client permissions: multiple clients may write to egress, only one to ingress (the gateway client counts as one), client types which would create a feedback loop are denied
+- [x] routing of UART packets according to the client permissions
+- [x] gateway: serial port config (baud rate, data bits, parity, stop bits)
+- [x] gateway: egress packets are written to the serial port
+- [x] gateway: ingress packets with the ASCII protocol (`A`)
+- [x] builds on Linux (CMake) and Windows (Visual Studio)
+
+Open:
+- [ ] gateway: binary protocol (`B`)
+- [ ] discovery protocol (DISCOP)
+- [ ] reject connections over the client limit gracefully on protocol level (currently the connection is just closed)
+- [ ] dimension the gateway task's cycle time with respect to the [protocol timeout](#b-binary-protocol-not-yet-implemented)
