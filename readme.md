@@ -1,7 +1,11 @@
 # PHYoIP Server
 
-> [!IMPORTANT]
+> [!NOTE]
 > [Work in Progress](#work-in-progress)
+
+> [!WARNING]
+> This server implementation is intended for LAN operation, do not expose it to public networks. See
+> [Implementation Guide](https://github.com/PHYoIP/protocol/blob/main/doc/implementation.md).
 
 If a serial port is specified, the server acts as a gateway server (= server with integrated gateway client).
 
